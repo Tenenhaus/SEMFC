@@ -249,7 +249,7 @@ lvm_ml <- function(x, model, jac = TRUE){
   )
 
   if(jac){
-    return(implied_S[upper.tri(implied_S, diag = T)])
+    return(implied_S[upper.tri(implied_S, diag = TRUE)])
   }else{
     return(out)
   }

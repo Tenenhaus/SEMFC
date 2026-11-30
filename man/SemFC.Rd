@@ -295,7 +295,7 @@ sem_model$fit(infer = FALSE)
 # Get the measures
 
 gof_all <- sem_model$get_gof("all")
-gof_F <- sem_model$get_gof("F1")
+gof_F <- sem_model$get_gof("objective")
 gof_bollen_stine <- sem_model$get_gof("bollen_stine")
 gof_reliability <- sem_model$get_gof("reliability")
 }
@@ -781,7 +781,7 @@ Available options are:
 \itemize{
 \item \code{"all"}: All computed measures (default).
 \item \code{"bollen_stine"}: Bollen-Stine bootstrap goodness-of-fit test.
-\item \code{"F1"}: Model fitting function value.
+\item \code{"objective"}: Model fitting function value.
 \item \code{"ml"}: Maximum likelihood fit indices.
 \item \code{"reliability"}: Reliability coefficients.
 \item \code{"improper"}: Diagnostics for improper solutions.
@@ -831,7 +831,7 @@ sem_model$fit(infer = FALSE)
 # Get the measures
 
 gof_all <- sem_model$get_gof("all")
-gof_F <- sem_model$get_gof("F1")
+gof_F <- sem_model$get_gof("objective")
 gof_bollen_stine <- sem_model$get_gof("bollen_stine")
 gof_reliability <- sem_model$get_gof("reliability")
 }
