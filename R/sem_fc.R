@@ -309,7 +309,7 @@ initialize = function(data, relation_matrix,
 
       estimator <- private$.estimator
       print_model(estimator, sum(private$.model$lengths_theta), private$.data$n_row,
-                  private$.model$dof, private$.gof$F1, private$.estimate$T_LS)
+                  private$.model$dof, private$.gof$objective, private$.estimate$T_LS)
       print_gof(all_measures, estimator, private$.gof, private$.boot_rep, private$.estimate$r2)
       estimate <- formatting_estimate(private$.estimate)
       if (!is.null(private$.infer_estimate)){
@@ -504,7 +504,7 @@ initialize = function(data, relation_matrix,
 #'   \itemize{
 #'     \item \code{"all"}: All computed measures (default).
 #'     \item \code{"bollen_stine"}: Bollen-Stine bootstrap goodness-of-fit test.
-#'     \item \code{"F1"}: Model fitting function value.
+#'     \item \code{"objective"}: Model fitting function value.
 #'     \item \code{"ml"}: Maximum likelihood fit indices.
 #'     \item \code{"reliability"}: Reliability coefficients.
 #'     \item \code{"improper"}: Diagnostics for improper solutions.
@@ -551,7 +551,7 @@ initialize = function(data, relation_matrix,
 #' # Get the measures
 #'
 #' gof_all <- sem_model$get_gof("all")
-#' gof_F <- sem_model$get_gof("F1")
+#' gof_F <- sem_model$get_gof("objective")
 #' gof_bollen_stine <- sem_model$get_gof("bollen_stine")
 #' gof_reliability <- sem_model$get_gof("reliability")
 #' }
@@ -559,7 +559,7 @@ initialize = function(data, relation_matrix,
     get_gof = function(measure = "all") {
 
       valid_measures <- c(
-        "all", "bollen_stine", "F1",
+        "all", "bollen_stine", "objective",
         "ml", "reliability", "improper"
       )
       measure <- match.arg(measure, valid_measures)
@@ -619,7 +619,7 @@ initialize = function(data, relation_matrix,
 
       private$.estimate$theta <- theta_svd
       private$.estimate$effect <- compute_effect(private$.estimate$beta, private$.estimate$gamma)
-      private$.gof$F1 <- F1(theta_svd, private$.data$cov_S, private$.model)
+      private$.gof$objective <- F1(theta_svd, private$.data$cov_S, private$.model)
     },
     svd_infer = function(B = 1000, verbose = TRUE, seed = NULL){
 
@@ -674,7 +674,7 @@ initialize = function(data, relation_matrix,
       private$.estimate$std_omega <- std_omega
       private$.estimate$theta <- theta_ml
       private$.estimate$effect <- compute_effect(private$.estimate$beta, private$.estimate$gamma)
-      private$.gof$F1 <- F1(theta_ml, private$.data$cov_S, private$.model)
+      private$.gof$objective <- F1(theta_ml, private$.data$cov_S, private$.model)
 
 
     },
@@ -730,7 +730,7 @@ initialize = function(data, relation_matrix,
             p <- private$.model$p
             q <- private$.model$q
             r <- private$.model$r
-            F_value <- private$.gof$F1
+            F_value <- private$.gof$objective
             N <- private$.data$n_row
             S <- private$.data$cov_S
             Sigma <- private$.estimate$sigma_implied
