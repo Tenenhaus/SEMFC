@@ -43,20 +43,20 @@ lvm <- function(R, C){
   }
   R_proj <- R
   if(!igraph::is_dag(gr)){
-    R_proj <-  R[, H, drop = F] %*% solve(R[H, H, drop = F]) %*% t(R[, H, drop = F])
+    R_proj <-  R[, H, drop = FALSE] %*% solve(R[H, H, drop = FALSE]) %*% t(R[, H, drop = FALSE])
   }
   I <- diag(length(J))
-  S <- C[, J, drop = F]
+  S <- C[, J, drop = FALSE]
   s <- as.vector(S)
   S <- diag(ncol(C)*length(J))[, s == 1]
   
-  gb_vec <- solve(t(S)%*%kronecker(I, R_proj)%*%S)%*%(t(S)%*%as.vector(R_proj[, J, drop = F]))
+  gb_vec <- solve(t(S)%*%kronecker(I, R_proj)%*%S)%*%(t(S)%*%as.vector(R_proj[, J, drop = FALSE]))
 
   GAMMA_BETA <- matrix(S%*%gb_vec, ncol(C), length(J))
-  dimnames(GAMMA_BETA) <- dimnames(C[, J, drop = F])
+  dimnames(GAMMA_BETA) <- dimnames(C[, J, drop = FALSE])
 
-  BETA <- t(GAMMA_BETA[J, , drop = F])
-  GAMMA <- t(GAMMA_BETA[H, , drop = F])
+  BETA <- t(GAMMA_BETA[J, , drop = FALSE])
+  GAMMA <- t(GAMMA_BETA[H, , drop = FALSE])
 
 
   PI <- solve(diag(NROW(BETA))- BETA)
